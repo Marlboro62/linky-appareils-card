@@ -205,7 +205,6 @@ Questions et problèmes : uniquement via les [issues GitHub](https://github.com/
 ## Voir aussi
 
 - [Carte Enedis Linky New](https://github.com/Marlboro62/content-card-linky-new) : consommation et production Linky via MyElectricalData.
-- [Add-on MyElectricalData new](https://github.com/Marlboro62/hassio-addons) pour Home Assistant.
 
 ## Licence
 
