@@ -111,7 +111,7 @@
       <div class="ctl"><div class="ctl-l">Poste Tempo en cours</div><div class="seg" data-key="poste">
         <button data-v="HC BLEU"><i class="sw blue"></i>HC Bleu</button><button data-v="HP BLEU"><i class="sw blue"></i>HP Bleu</button><button data-v="HP BLANC"><i class="sw white"></i>HP Blanc</button><button data-v="HP ROUGE"><i class="sw red"></i>HP Rouge</button></div></div>
       <div class="ctl"><div class="ctl-l">Activité</div><div class="seg" data-key="activity">
-        <button data-v="calme">Maison calme</button><button data-v="lessive">Lessive en cours</button><button data-v="cumulus">Cumulus en chauffe</button></div></div>
+        <button data-v="calme">Maison calme</button><button data-v="lessive">Lessive en cours</button><button data-v="chauffe_eau">Chauffe-eau en marche</button></div></div>
     </aside>
 
     <main class="stage">
@@ -145,7 +145,7 @@
 
   /* Circuits (disjoncteurs mesurés) et appareils : coût par jour moyen en €, puissance au repos en W */
   const CIRCUITS = [
-    { slug: "disjoncteur_cumulus", name: "Cumulus", icon: "mdi:water-boiler", day: 0.55, w: 0 },
+    { slug: "disjoncteur_chauffe_eau", name: "Chauffe-eau", icon: "mdi:water-boiler", day: 0.55, w: 0 },
     { slug: "disjoncteur_prises_cuisine", name: "Prises cuisine", icon: "mdi:power-socket-fr", day: 0.42, w: 180 },
     { slug: "disjoncteur_prises_salon", name: "Prises salon", icon: "mdi:power-socket-fr", day: 0.31, w: 96 },
     { slug: "disjoncteur_lave_linge", name: "Lave-linge", icon: "mdi:washing-machine", day: 0.30, w: 0 },
@@ -170,7 +170,7 @@
   function power(d) {
     if (state.activity === "lessive" && /lave_linge/.test(d.slug)) return 1950;
     if (state.activity === "lessive" && d.slug === "seche_linge") return 0;
-    if (state.activity === "cumulus" && d.slug === "disjoncteur_cumulus") return 2400;
+    if (state.activity === "chauffe_eau" && d.slug === "disjoncteur_chauffe_eau") return 2400;
     return d.w;
   }
 
@@ -220,7 +220,7 @@
       const dev = (slug) => item(DEVICES.find((d) => d.slug === slug));
       const circ = (slug) => item(CIRCUITS.find((d) => d.slug === slug));
       c.circuits = [
-        circ("disjoncteur_cumulus"),
+        circ("disjoncteur_chauffe_eau"),
         { ...circ("disjoncteur_prises_cuisine"), devices: [dev("refrigerateur")] },
         { ...circ("disjoncteur_prises_salon"), expanded: true, devices: [
           dev("television"),
